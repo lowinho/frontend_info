@@ -16,12 +16,19 @@ export interface PIIStats {
 // O objeto 'data' retornado pelo Python no /upload
 export interface UploadResultData {
   process_uuid: string;
-  filename: string;
-  total_records: number;
-  records_anonymized: number;
-  pii_detected: PIIStats;
-  processing_time_seconds: number;
+  created_at: string;
+
+  file_info: FileInfo;
+
+  processing_stats: ProcessingStats;
+
+  pii_breakdown: PIIBreakdownItem[];
+
+  lgpd_compliance: LGPDCompliance;
+
+  risk_assessment: RiskAssessment;
 }
+
 
 // Estrutura genérica da resposta da API Python
 export interface ApiResponse<T> {
@@ -29,3 +36,81 @@ export interface ApiResponse<T> {
   message?: string;
   data: T;
 }
+
+export interface FileInfo {
+  filename: string;
+  file_type: string;
+  total_records: number;
+}
+
+export interface LGPDCompliance {
+  anonymization_applied: boolean;
+  data_minimization: boolean;
+  processing_date: string;
+  retention_policy: string;
+}
+
+export interface PIIBreakdownItem {
+  type: string;
+  description: string;
+  count: number;
+  percentage: number;
+}
+
+export interface ProcessingStats {
+  total_pii_detected: number;
+  records_with_pii: number;
+  records_without_pii: number;
+  pii_rate_percentage: number;
+  processing_time_seconds: number;
+  records_per_second: number;
+}
+
+export interface RiskAssessment {
+  level: 'MÍNIMO' | 'BAIXO' | 'MÉDIO' | 'ALTO' | 'CRÍTICO';
+  description: string;
+  recommendations: string[];
+}
+
+
+export interface UploadResultData {
+  process_uuid: string
+  created_at: string
+
+  file_info: {
+    filename: string
+    file_type: string
+    total_records: number
+  }
+
+  processing_stats: {
+    total_pii_detected: number
+    records_with_pii: number
+    records_without_pii: number
+    pii_rate_percentage: number
+    processing_time_seconds: number
+    records_per_second: number
+  }
+
+  pii_breakdown: {
+    type: string
+    description: string
+    count: number
+    percentage: number
+  }[]
+
+  lgpd_compliance: {
+    anonymization_applied: boolean
+    data_minimization: boolean
+    processing_date: string
+    retention_policy: string
+  }
+}
+
+export interface ReportsListData {
+  total: number
+  limit: number
+  skip: number
+  reports: UploadResultData[]
+}
+

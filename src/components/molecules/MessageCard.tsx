@@ -1,42 +1,136 @@
-import { AccessRequest } from '../../types'; // Ajuste o caminho do import conforme seu projeto
-import { Card, CardContent, Typography, Box } from '@mui/material';
-import { format } from 'date-fns';
+import { UploadResultData } from '@/src/types'
+import {
+  Card,
+  CardContent,
+  Typography,
+  Box,
+  Chip,
+  Divider,
+} from '@mui/material'
+import { format } from 'date-fns'
 
 interface MessageCardProps {
-  data: AccessRequest;
+  data: UploadResultData
+}
+
+const riskColorMap: Record<
+  UploadResultData['risk_assessment']['level'],
+  'success' | 'warning' | 'error' | 'info'
+> = {
+  'MÍNIMO': 'success',
+  'BAIXO': 'info',
+  'MÉDIO': 'warning',
+  'ALTO': 'error',
+  'CRÍTICO': 'error',
 }
 
 export const MessageCard = ({ data }: MessageCardProps) => {
-  const formattedDate = data.proccess_date 
-    ? format(new Date(data.proccess_date), 'dd/MM/yyyy')
-    : 'Data desconhecida';
+  const formattedDate = format(
+    new Date(data.created_at),
+    'dd/MM/yyyy HH:mm'
+  )
+
+  const riskColor = riskColorMap[data.risk_assessment.level]
 
   return (
-    <Card 
-      sx={{ 
-        borderLeft: '5px solid #1351B4',
+    <Card
+      sx={{
+        borderLeft: `6px solid`,
+        borderColor:
+          riskColor === 'error'
+            ? 'error.main'
+            : riskColor === 'warning'
+            ? 'warning.main'
+            : 'success.main',
         transition: 'transform 0.2s, box-shadow 0.2s',
         '&:hover': {
           transform: 'translateY(-2px)',
-          boxShadow: 4
-        }
+          boxShadow: 4,
+        },
       }}
     >
-      <CardContent>
-        <Box display="flex" justifyContent="space-between" alignItems="center" mb={1} flexWrap="wrap">
-          <Typography variant="h6" color="primary.main" fontWeight={700}>
-            Solicitação #{data.id}
-          </Typography>
-          
-          <Typography variant="caption" color="text.secondary">
-            Processado em: {formattedDate}
-          </Typography>
+      <CardContent sx={{ p: 3 }}>
+        {/* ===== CABEÇALHO ===== */}
+        <Box
+          display="flex"
+          justifyContent="space-between"
+          alignItems="center"
+          flexWrap="wrap"
+          gap={2}
+          mb={2}
+        >
+          <Box>
+            <Typography variant="h6" fontWeight={700}>
+              {data.file_info.filename}
+            </Typography>
+
+            <Typography variant="caption" color="text.secondary">
+              Processado em {formattedDate}
+            </Typography>
+          </Box>
+
+          <Chip
+            label={`Risco ${data.risk_assessment.level}`}
+            color={riskColor}
+            sx={{ fontWeight: 700 }}
+          />
         </Box>
 
-        <Typography variant="body1" color="text.secondary" sx={{ textAlign: 'justify' }}>
-          {data.text_formatted}
-        </Typography>
+        <Divider sx={{ mb: 2 }} />
+
+        {/* ===== MÉTRICAS ===== */}
+        <Box
+          display="grid"
+          gridTemplateColumns={{ xs: '1fr', sm: 'repeat(3, 1fr)' }}
+          gap={2}
+          mb={2}
+        >
+          <Box>
+            <Typography variant="caption" color="text.secondary">
+              Tipo de Arquivo
+            </Typography>
+            <Typography fontWeight={600}>
+              {data.file_info.file_type.toUpperCase()}
+            </Typography>
+          </Box>
+
+          <Box>
+            <Typography variant="caption" color="text.secondary">
+              Registros
+            </Typography>
+            <Typography fontWeight={600}>
+              {data.file_info.total_records}
+            </Typography>
+          </Box>
+
+          <Box>
+            <Typography variant="caption" color="text.secondary">
+              Dados Sensíveis Detectados
+            </Typography>
+            <Typography fontWeight={600}>
+              {data.processing_stats.total_pii_detected}
+            </Typography>
+          </Box>
+        </Box>
+
+        {/* ===== PII DETECTADO ===== */}
+        {data.pii_breakdown.length > 0 ? (
+          <Box display="flex" flexWrap="wrap" gap={1}>
+            {data.pii_breakdown.map((pii) => (
+              <Chip
+                key={pii.type}
+                label={`${pii.description} (${pii.count})`}
+                color="error"
+                size="small"
+              />
+            ))}
+          </Box>
+        ) : (
+          <Typography variant="body2" color="success.main" fontWeight={600}>
+            ✔ Nenhum dado pessoal identificado
+          </Typography>
+        )}
       </CardContent>
     </Card>
-  );
-};
+  )
+}

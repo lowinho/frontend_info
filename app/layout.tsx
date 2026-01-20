@@ -1,10 +1,7 @@
-'use client'; // Necessário para MUI Theme Provider
-
-import { ThemeProvider, CssBaseline } from '@mui/material';
-import theme from '../src/theme/theme';
-import { Header } from '../src/components/organisms/Header';
-import { Footer } from '../src/components/organisms/Footer';
-
+import { Footer } from "@/src/components/organisms/Footer";
+import { Header } from "@/src/components/organisms/Header";
+import theme from "@/src/theme/theme";
+import { Box, CssBaseline, ThemeProvider } from "@mui/material";
 
 export default function RootLayout({
   children,
@@ -13,15 +10,28 @@ export default function RootLayout({
 }) {
   return (
     <html lang="pt-BR">
-      <body style={{ backgroundColor: '#F8F8F8' }}>
+      <body style={{ margin: 0 }}>
         <ThemeProvider theme={theme}>
-          {/* CssBaseline chuta o CSS padrão do navegador (Reset) */}
           <CssBaseline />
-          
-          <Header />
-          {children}
-          <Footer />
-          
+
+          {/* Wrapper principal */}
+          <Box
+            sx={{
+              minHeight: '100vh',
+              display: 'flex',
+              flexDirection: 'column',
+              backgroundColor: '#F8F8F8',
+            }}
+          >
+            <Header />
+
+            {/* Conteúdo cresce */}
+            <Box component="main" sx={{ flex: 1 }}>
+              {children}
+            </Box>
+
+            <Footer />
+          </Box>
         </ThemeProvider>
       </body>
     </html>

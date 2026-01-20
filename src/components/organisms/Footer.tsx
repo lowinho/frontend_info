@@ -1,19 +1,24 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Typography, Divider } from '@mui/material';
 
 export const Footer = () => {
   return (
-    <Box 
-      component="footer" 
-      sx={{ 
-        bgcolor: 'primary.dark', 
-        color: 'white', 
-        py: 3, 
-        mt: 8,
-        textAlign: 'center'
+    <Box
+      component="footer"
+      sx={{
+        bgcolor: 'primary.dark',
+        color: 'white',
+        py: 3,
+        textAlign: 'center',
       }}
     >
-      <Typography variant="body2">
-        &copy; 2026 Info.Brasil - Todos os direitos reservados.
+      <Divider sx={{ mb: 2, borderColor: 'rgba(255,255,255,0.2)' }} />
+
+      <Typography variant="body2" fontWeight={500}>
+        © 2026 Info.Brasil
+      </Typography>
+
+      <Typography variant="caption" sx={{ opacity: 0.85 }}>
+        Plataforma para Análise de Pedidos de Acesso à Informação — LGPD
       </Typography>
     </Box>
   );
