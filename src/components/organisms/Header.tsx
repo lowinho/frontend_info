@@ -1,3 +1,4 @@
+'use client';
 import { AppBar, Toolbar, Container, Box, Button } from '@mui/material';
 import { Logo } from '../atoms/Logo';
 import Link from 'next/link';
