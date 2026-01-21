@@ -8,6 +8,7 @@ import {
   Divider,
 } from '@mui/material'
 import { format } from 'date-fns'
+import Metric from '../atoms/Metric'
 
 interface MessageCardProps {
   data: UploadResultData
@@ -40,8 +41,8 @@ export const MessageCard = ({ data }: MessageCardProps) => {
           riskColor === 'error'
             ? 'error.main'
             : riskColor === 'warning'
-            ? 'warning.main'
-            : 'success.main',
+              ? 'warning.main'
+              : 'success.main',
         transition: 'transform 0.2s, box-shadow 0.2s',
         '&:hover': {
           transform: 'translateY(-2px)',
@@ -60,7 +61,12 @@ export const MessageCard = ({ data }: MessageCardProps) => {
           mb={2}
         >
           <Box>
-            <Typography variant="h6" fontWeight={700}>
+            <Typography
+              variant="h6"
+              fontWeight={700}
+              noWrap
+              title={data.file_info.filename}
+            >
               {data.file_info.filename}
             </Typography>
 
@@ -81,37 +87,42 @@ export const MessageCard = ({ data }: MessageCardProps) => {
         {/* ===== MÉTRICAS ===== */}
         <Box
           display="grid"
-          gridTemplateColumns={{ xs: '1fr', sm: 'repeat(3, 1fr)' }}
+          gridTemplateColumns={{
+            xs: '1fr',
+            sm: 'repeat(3, 1fr)',
+            md: 'repeat(5, 1fr)',
+          }}
           gap={2}
           mb={2}
         >
-          <Box>
-            <Typography variant="caption" color="text.secondary">
-              Tipo de Arquivo
-            </Typography>
-            <Typography fontWeight={600}>
-              {data.file_info.file_type.toUpperCase()}
-            </Typography>
-          </Box>
+          <Metric
+            label="Tipo de Arquivo"
+            value={data.file_info.file_type.toUpperCase()}
+          />
 
-          <Box>
-            <Typography variant="caption" color="text.secondary">
-              Registros
-            </Typography>
-            <Typography fontWeight={600}>
-              {data.file_info.total_records}
-            </Typography>
-          </Box>
+          <Metric
+            label="Total de Pedidos Analisados"
+            value={data.file_info.total_records}
+          />
 
-          <Box>
-            <Typography variant="caption" color="text.secondary">
-              Dados Sensíveis Detectados
-            </Typography>
-            <Typography fontWeight={600}>
-              {data.processing_stats.total_pii_detected}
-            </Typography>
-          </Box>
+          <Metric
+            label="Pedidos sem Dados Públicos"
+            value={data.processing_stats.records_without_pii}
+          />
+
+          <Metric
+            label="Pedidos com Dados Públicos"
+            value={data.processing_stats.records_with_pii}
+            highlight={data.processing_stats.records_with_pii > 0}
+          />
+
+          <Metric
+            label="Dados Sensíveis Detectados"
+            value={data.processing_stats.total_pii_detected}
+          />
         </Box>
+
+
 
         {/* ===== PII DETECTADO ===== */}
         {data.pii_breakdown.length > 0 ? (

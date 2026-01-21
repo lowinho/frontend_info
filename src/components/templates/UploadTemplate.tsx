@@ -14,6 +14,7 @@ import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { UploadResultData } from '@/src/types';
 import { requestService } from '@/src/services/api';
 import { Close } from '@mui/icons-material';
+import Metric from '../atoms/Metric';
 
 export const UploadTemplate = () => {
   const [file, setFile] = useState<File | null>(null);
@@ -45,17 +46,13 @@ export const UploadTemplate = () => {
     setReportData(null)
 
     try {
-      // 1️⃣ Upload
       const uploadResponse = await requestService.uploadFile(fileToSend)
 
       if (!uploadResponse.success) {
         setError(uploadResponse.message || 'Erro ao processar arquivo.')
         return
       }
-
-      const processUuid = uploadResponse.data.process_uuid
-
-      // 2️⃣ Buscar relatório
+      const processUuid = uploadResponse.process_uuid
       const reportResponse = await requestService.getReport(processUuid)
 
       if (!reportResponse.success) {
@@ -63,10 +60,8 @@ export const UploadTemplate = () => {
         return
       }
 
-      // 3️⃣ Atualizar estado com o relatório completo
       setReportData(reportResponse.data)
 
-      // 4️⃣ Limpeza
       setFile(null)
       setTextInput('')
 
@@ -257,18 +252,18 @@ export const UploadTemplate = () => {
 
       {/* --- RELATÓRIO --- */}
       {reportData && (
-        <Box mt={6} component={Card} sx={{ borderLeft: '6px solid #009F4D', boxShadow: 3 }}>
+        <Box mt={6} component={Card} sx={{ borderLeft: '6px solid #0B5ED7', boxShadow: 3 }}>
           <CardContent sx={{ p: 4 }}>
 
-            {/* ===== HEADER ===== */}
+            {/* ===== CABEÇALHO INSTITUCIONAL ===== */}
             <Box display="flex" alignItems="center" gap={2} mb={3}>
-              <CheckCircleIcon color="success" sx={{ fontSize: 40 }} />
+              <CheckCircleIcon color="primary" sx={{ fontSize: 42 }} />
               <Box>
                 <Typography variant="h5" fontWeight={700}>
-                  Resultado da Análise
+                  Relatório de Classificação de Pedido (LGPD)
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
-                  ID do Processo: {reportData.process_uuid}
+                  Processo de Análise Automatizada – ID {reportData.process_uuid}
                 </Typography>
                 <Typography variant="body2" color="text.secondary">
                   Arquivo analisado: {reportData.file_info.filename} ({reportData.file_info.file_type.toUpperCase()})
@@ -276,77 +271,59 @@ export const UploadTemplate = () => {
               </Box>
             </Box>
 
-            {/* ===== CLASSIFICAÇÃO PRINCIPAL ===== */}
+            {/* ===== DECISÃO ===== */}
             <Alert
               severity={reportData.processing_stats.total_pii_detected > 0 ? 'error' : 'success'}
               sx={{ mb: 4 }}
             >
               <Typography fontWeight="bold">
                 {reportData.processing_stats.total_pii_detected > 0
-                  ? 'PEDIDO NÃO APTO PARA PUBLICAÇÃO'
-                  : 'PEDIDO APTO PARA PUBLICAÇÃO'}
+                  ? 'CLASSIFICAÇÃO: PEDIDO NÃO PÚBLICO'
+                  : 'CLASSIFICAÇÃO: PEDIDO PÚBLICO'}
               </Typography>
               <Typography variant="body2">
                 {reportData.processing_stats.total_pii_detected > 0
-                  ? 'Foram identificadas informações pessoais no conteúdo do pedido. De acordo com os critérios definidos pela CGDF, pedidos contendo dados pessoais não devem ser classificados como públicos.'
-                  : 'Nenhuma informação pessoal foi identificada. O pedido pode ser classificado como público.'}
+                  ? 'Foram identificadas informações pessoais ou dados sensíveis no conteúdo do pedido. Conforme os critérios da CGDF e da Lei Geral de Proteção de Dados (LGPD), pedidos com esse perfil não devem ser classificados como públicos.'
+                  : 'Não foram identificadas informações pessoais ou dados sensíveis. O pedido está apto à classificação como público.'}
               </Typography>
             </Alert>
 
             <Divider sx={{ mb: 4 }} />
 
-            {/* ===== GRID PRINCIPAL ===== */}
+            {/* ===== MÉTRICAS ===== */}
             <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 4 }}>
 
-              {/* ===== MÉTRICAS ===== */}
               <Box>
                 <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                  INDICADORES DA ANÁLISE
+                  INDICADORES DO PROCESSAMENTO
                 </Typography>
 
                 <Stack spacing={2}>
-                  <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ bgcolor: '#f5f5f5', p: 1.5, borderRadius: 1 }}>
-                    <Typography variant="body2">Total de Registros Avaliados</Typography>
-                    <Chip label={reportData.file_info.total_records} size="small" />
-                  </Box>
-
-                  <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ bgcolor: '#fff3e0', p: 1.5, borderRadius: 1 }}>
-                    <Typography variant="body2" fontWeight="bold">
-                      Ocorrências de Dados Pessoais
-                    </Typography>
-                    <Chip
-                      label={reportData.processing_stats.total_pii_detected}
-                      color={reportData.processing_stats.total_pii_detected > 0 ? 'error' : 'success'}
-                      size="small"
-                    />
-                  </Box>
-
-                  <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ bgcolor: '#e3f2fd', p: 1.5, borderRadius: 1 }}>
-                    <Typography variant="body2">Tempo de Processamento</Typography>
-                    <Chip
-                      icon={<AccessTimeIcon fontSize="small" />}
-                      label={`${reportData.processing_stats.processing_time_seconds}s`}
-                      color="primary"
-                      variant="outlined"
-                      size="small"
-                    />
-                  </Box>
-
-                  <Box display="flex" justifyContent="space-between" alignItems="center" sx={{ bgcolor: '#f3e5f5', p: 1.5, borderRadius: 1 }}>
-                    <Typography variant="body2">Taxa de Incidência de Dados Pessoais</Typography>
-                    <Chip
-                      label={`${reportData.processing_stats.pii_rate_percentage.toFixed(1)}%`}
-                      color="secondary"
-                      size="small"
-                    />
-                  </Box>
+                  <Metric label="Número de registros analisados" value={reportData.file_info.total_records} />
+                  <Metric
+                    label="Registros com dados sensíveis"
+                    value={reportData.processing_stats.records_with_pii}
+                    highlight
+                  />
+                  <Metric
+                    label="Registros sem dados sensíveis"
+                    value={reportData.processing_stats.records_without_pii}
+                  />
+                  <Metric
+                    label="Taxa de incidência de dados pessoais"
+                    value={`${reportData.processing_stats.pii_rate_percentage.toFixed(1)}%`}
+                  />
+                  <Metric
+                    label="Tempo total de processamento"
+                    value={`${reportData.processing_stats.processing_time_seconds}s`}
+                  />
                 </Stack>
               </Box>
 
-              {/* ===== JUSTIFICATIVA ===== */}
+              {/* ===== CRITÉRIOS ===== */}
               <Box>
                 <Typography variant="subtitle2" color="text.secondary" gutterBottom>
-                  JUSTIFICATIVA DA CLASSIFICAÇÃO
+                  DADOS SENSÍVEIS IDENTIFICADOS
                 </Typography>
 
                 <Box
@@ -364,7 +341,7 @@ export const UploadTemplate = () => {
                   {reportData.pii_breakdown.map(item => (
                     <Chip
                       key={item.type}
-                      label={`${item.description} (${item.count})`}
+                      label={`${item.description} — ${item.count}`}
                       color="error"
                       sx={{ fontWeight: 'bold' }}
                     />
@@ -382,7 +359,7 @@ export const UploadTemplate = () => {
                     >
                       <CheckCircleIcon fontSize="large" />
                       <Typography variant="body2">
-                        Nenhuma informação pessoal foi identificada.
+                        Nenhum dado sensível identificado no pedido.
                       </Typography>
                     </Box>
                   )}
@@ -390,7 +367,7 @@ export const UploadTemplate = () => {
               </Box>
             </Box>
 
-            {/* ===== AVALIAÇÃO LGPD ===== */}
+            {/* ===== RISCO ===== */}
             <Divider sx={{ my: 4 }} />
 
             <Alert
@@ -409,6 +386,14 @@ export const UploadTemplate = () => {
                 {reportData.risk_assessment.description}
               </Typography>
             </Alert>
+
+            {/* ===== NOTA DO DESAFIO ===== */}
+            <Box mt={4} color="text.secondary">
+              <Typography variant="caption">
+                Nota: Os dados utilizados nesta análise são fictícios e foram criados exclusivamente para fins de teste,
+                conforme previsto no escopo do desafio. Nenhum dado pessoal real é processado ou armazenado.
+              </Typography>
+            </Box>
 
           </CardContent>
         </Box>

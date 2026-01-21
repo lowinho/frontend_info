@@ -24,20 +24,23 @@ export const HomeTemplate = () => {
         setError('')
 
         const response = await requestService.getReports(50, 0)
+        console.log('response', response)
 
         if (!response.success) {
-          setError(response.message || 'Erro ao carregar relatórios.')
+          setError('Erro ao carregar relatórios.')
           return
         }
 
-        setReports(response.data.reports)
+        setReports(response.data)
+        // se precisar:
+        // setPagination(response.data.pagination)
+
       } catch {
         setError('Erro de comunicação com a API.')
       } finally {
         setLoading(false)
       }
     }
-
     fetchReports()
   }, [])
 
