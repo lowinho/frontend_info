@@ -29,6 +29,12 @@ export interface UploadResultData {
   risk_assessment: RiskAssessment;
 }
 
+export interface IUploadResponseData {
+  message: string;
+  process_uuid: string;
+  success: boolean;
+}
+
 
 // Estrutura genérica da resposta da API Python
 export interface ApiResponse<T> {
@@ -106,11 +112,24 @@ export interface UploadResultData {
     retention_policy: string
   }
 }
-
-export interface ReportsListData {
-  total: number
-  limit: number
-  skip: number
-  reports: UploadResultData[]
+export interface ReportsListResponse {
+  data: UploadResultData[]
+  pagination: {
+    total: number
+    limit: number
+    skip: number
+  }
+  success: boolean
 }
+
+export interface UploadResponseData {
+  data: UploadResultData[]
+  pagination: {
+    total: number
+    limit: number
+    skip: number
+  }
+}
+
+
 

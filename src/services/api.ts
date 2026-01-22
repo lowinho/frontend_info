@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { AccessRequest, ApiResponse, ReportsListData, UploadResultData } from '../types';
+import { AccessRequest, ApiResponse, IUploadResponseData, ReportsListResponse, UploadResponseData, UploadResultData } from '../types';
 
 // API Python Flask
 const api = axios.create({
@@ -29,26 +29,28 @@ export const requestService = {
    * POST /upload
    * Envia arquivo ou Blob de texto para processamento.
    */
-  uploadFile: async (file: File): Promise<ApiResponse<UploadResultData>> => {
+  uploadFile: async (file: File): Promise<IUploadResponseData> => {
     const formData = new FormData()
     formData.append('file', file)
 
-    const response = await api.post('/upload', formData)
-
+    const response = await api.post<IUploadResponseData>('/upload', formData)
     return response.data
   },
 
   getReport: async (processUuid: string): Promise<ApiResponse<UploadResultData>> => {
-    const response = await api.get(`/reports/${processUuid}`)
+    const response = await api.get<ApiResponse<UploadResultData>>(`/reports/${processUuid}`)
     return response.data
   },
 
   getReports: async (
     limit = 50,
     skip = 0
-  ): Promise<ApiResponse<ReportsListData>> => {
-    const response = await api.get(`/reports?limit=${limit}&skip=${skip}`)
+  ): Promise<ReportsListResponse> => {
+    const response = await api.get<ReportsListResponse>(
+      `/reports?limit=${limit}&skip=${skip}`
+    )
+
     return response.data
-  },
+  }
 
 };
