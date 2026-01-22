@@ -117,11 +117,17 @@ export const UploadTemplate = () => {
   return (
     <Container maxWidth="lg" sx={{ mt: 5, mb: 10 }}>
       <Typography variant="h4" align="center" color="primary.dark" fontWeight={700} gutterBottom sx={{ mb: 5 }}>
-        Enviar Dados para Análise
+        Enviar Pedidos para Análise
       </Typography>
 
-      <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' }, gap: 4 }}>
-
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' },
+          gap: 4,
+          alignItems: 'stretch',
+        }}
+      >
         {/* --- CARD ARQUIVO (Atualizado para Excel) --- */}
         <Box>
           <Card sx={{ height: '100%', borderTop: '4px solid #1351B4' }}>
@@ -130,7 +136,12 @@ export const UploadTemplate = () => {
                 Limpe o texto para habilitar o envio de arquivo.
               </Alert>
             )}
-            <CardContent>
+            <CardContent
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+              }}>
               <Box display="flex" alignItems="center" gap={1} mb={2}>
                 <DescriptionIcon color="primary" fontSize="large" />
                 <Typography variant="h6" fontWeight="bold">Arquivo (Excel/CSV/TXT)</Typography>
@@ -200,7 +211,7 @@ export const UploadTemplate = () => {
               <Button
                 variant="contained"
                 fullWidth
-                sx={{ mt: 3 }}
+                sx={{ mt: 'auto' }}
                 disabled={!file || loading || isFileLocked}
                 onClick={handleFileUpload}
               >
@@ -218,26 +229,32 @@ export const UploadTemplate = () => {
                 Remova o arquivo para habilitar o texto.
               </Alert>
             )}
-            <CardContent>
+            <CardContent
+              sx={{
+                display: 'flex',
+                flexDirection: 'column',
+                height: '100%',
+              }}>
               <Box display="flex" alignItems="center" gap={1} mb={2}>
                 <SendIcon color="secondary" fontSize="large" />
                 <Typography variant="h6" fontWeight="bold">Texto Direto</Typography>
               </Box>
               <TextField
                 multiline
-                rows={6}
+                rows={5}
                 fullWidth
                 placeholder="Cole o texto aqui..."
                 variant="outlined"
                 value={textInput}
                 disabled={isTextLocked}
+                sx={{ marginBottom: 1 }}
                 onChange={(e) => setTextInput(e.target.value)}
               />
               <Button
                 variant="contained"
                 color="secondary"
                 fullWidth
-                sx={{ mt: 3, color: 'black' }}
+                sx={{ mt: 'auto', color: 'black' }}
                 disabled={!textInput || loading || isTextLocked}
                 onClick={handleTextUpload}
               >
@@ -299,14 +316,14 @@ export const UploadTemplate = () => {
                 </Typography>
 
                 <Stack spacing={2}>
-                  <Metric label="Número de registros analisados" value={reportData.file_info.total_records} />
+                  <Metric label="Número de pedidos analisados" value={reportData.file_info.total_records} />
                   <Metric
-                    label="Registros com dados sensíveis"
+                    label="Pedidos com dados sensíveis"
                     value={reportData.processing_stats.records_with_pii}
                     highlight
                   />
                   <Metric
-                    label="Registros sem dados sensíveis"
+                    label="Pedidos sem dados sensíveis"
                     value={reportData.processing_stats.records_without_pii}
                   />
                   <Metric
