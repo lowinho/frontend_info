@@ -8,20 +8,25 @@ import {
 import CloudUploadIcon from '@mui/icons-material/CloudUpload';
 import SendIcon from '@mui/icons-material/Send';
 import DescriptionIcon from '@mui/icons-material/Description';
-import AssessmentIcon from '@mui/icons-material/Assessment';
-import AccessTimeIcon from '@mui/icons-material/AccessTime';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import { UploadResultData } from '@/src/types';
 import { requestService } from '@/src/services/api';
 import { Close } from '@mui/icons-material';
 import Metric from '../atoms/Metric';
 
+/**
+ * Template de Upload e Análise:
+ * Centraliza a lógica de captura de dados (Arquivo ou Texto) e a 
+ * apresentação do Relatório de Sensibilidade (LGPD).
+ */
 export const UploadTemplate = () => {
   const [file, setFile] = useState<File | null>(null);
   const [textInput, setTextInput] = useState('');
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [reportData, setReportData] = useState<UploadResultData | null>(null);
+
+  // Lógica de Bloqueio: Impede o envio simultâneo de texto e arquivo para evitar ambiguidade
   const isFileLocked = !!textInput.trim()
   const isTextLocked = !!file
 
@@ -38,20 +43,26 @@ export const UploadTemplate = () => {
     processUpload(textFile);
   };
 
-
-
+  /**
+     * Processamento Unificado (Lógica Chave):
+     * 1. Realiza o upload do arquivo (ou blob de texto) para processamento em segundo plano.
+     * 2. Com o UUID retornado, busca o relatório detalhado de análise de PII (Informações Pessoais).
+     * 3. Mapeia a resposta para o componente de visualização de métricas.
+     */
   const processUpload = async (fileToSend: File) => {
     setLoading(true)
     setError('')
     setReportData(null)
 
     try {
+      // Passo 1: Upload para o modelo de identificação
       const uploadResponse = await requestService.uploadFile(fileToSend)
 
       if (!uploadResponse.success) {
         setError(uploadResponse.message || 'Erro ao processar arquivo.')
         return
       }
+      // Passo 2: Busca do relatório processado pela IA através do UUID
       const processUuid = uploadResponse.process_uuid
       const reportResponse = await requestService.getReport(processUuid)
 
@@ -59,7 +70,7 @@ export const UploadTemplate = () => {
         setError(reportResponse.message || 'Erro ao buscar relatório.')
         return
       }
-
+      // Sucesso: popula os estados para renderizar os resultados
       setReportData(reportResponse.data)
 
       setFile(null)
@@ -78,6 +89,10 @@ export const UploadTemplate = () => {
     }
   }
 
+  /**
+   * Validação de Extensões (Segurança e Escopo):
+   * Garante que apenas formatos suportados pelo modelo (CSV, TXT, Excel) sejam enviados.
+   */
   const allowedExtensions = ['csv', 'txt', 'xlsx', 'xls']
   const allowedMimeTypes = [
     'text/csv',
@@ -98,7 +113,7 @@ export const UploadTemplate = () => {
       !allowedMimeTypes.includes(selectedFile.type)
     ) {
       alert('Tipo de arquivo não permitido. Envie apenas CSV, TXT, XLS ou XLSX.')
-      e.target.value = '' // limpa o input
+      e.target.value = ''
       setFile(null)
       return
     }

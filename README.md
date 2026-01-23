@@ -1,175 +1,53 @@
-# Frontend – Plataforma de Classificação de Pedidos de Acesso à Informação (LGPD)
+# Frontend: Classificador de Pedidos de Acesso à Informação (CGDF)
 
-## 1. Visão Geral
+Este repositório contém a interface web da solução desenvolvida para o hackathon da Controladoria-Geral do Distrito Federal (CGDF). A aplicação permite a identificação automatizada de dados pessoais (dados sintéticos) em pedidos de informação, auxiliando na classificação de documentos como públicos ou restritos, em conformidade com a LGPD.
 
-Este repositório contém o **Frontend** da solução desenvolvida para o desafio proposto pela **Controladoria-Geral do Distrito Federal (CGDF)**. A aplicação web é responsável por permitir a **interação do usuário** com o sistema de classificação automática de pedidos de acesso à informação, com foco na **detecção de dados pessoais (LGPD)** e na apresentação de **relatórios claros e objetivos**.
+## 🛠️ 1. Instruções de Instalação e Dependências
 
-O frontend consome uma API REST desenvolvida em backend (Flask), exibindo:
+### Pré-requisitos
+Para executar este projeto, você precisará ter instalado:
+* **Node.js**: Versão 20.x ou superior (LTS recomendada).
+* **Gerenciador de Pacotes**: npm (nativo do Node) ou Yarn.
+* **Navegador**: Chrome, Firefox ou Edge atualizados.
 
-* Upload de arquivos e textos
-* Lista de solicitações processadas
-* Relatórios de processamento por UUID
-* Indicadores de presença de dados pessoais
+### Configuração do Ambiente e Instalação Automatizada
+O projeto utiliza um arquivo `package.json` para gerenciar todas as bibliotecas necessárias. Siga a sequência de comandos abaixo:
 
-A interface foi construída com **padrões institucionais**, priorizando clareza, acessibilidade, organização visual e facilidade de uso.
+1.  **Clonar o Repositório:**
+    ```bash
+    git clone git@github.com:lowinho/frontend_info.git
+    cd frontend_info
+    ```
 
----
-
-## 2. Tecnologias Utilizadas
-
-* **React + TypeScript** – Base da aplicação
-* **Next.js (App Router)** – Estrutura e renderização
-* **Material UI (MUI)** – Componentes visuais e padronização
-* **Axios** – Comunicação com a API
-* **date-fns** – Formatação de datas
-
----
-
-## 3. Estrutura do Projeto
-
-```text
-src/
-├── app/                 # Estrutura principal do Next.js (rotas e layout)
-│   ├── layout.tsx       # Layout raiz (Header, Footer, ThemeProvider)
-│   └── page.tsx         # Página inicial (Home)
-│
-├── components/
-│   ├── atoms/           # Componentes básicos reutilizáveis
-│   ├── molecules/      # Componentes compostos (ex: MessageCard)
-│   └── templates/      # Templates de páginas (HomeTemplate)
-│
-├── services/
-│   └── requestService  # Abstração das chamadas à API
-│
-├── types/               # Tipagens TypeScript (interfaces e modelos)
-│
-├── theme/               # Tema global do Material UI
-│   └── index.ts
-│
-└── styles/              # Estilos globais (se aplicável)
-```
+2.  **Instalação de Dependências:**
+    Execute o comando abaixo no terminal para instalar todas as bibliotecas (incluindo Next.js 16, MUI, Axios e Tailwind):
+    ```bash
+    npm install
+    ```
 
 ---
 
-## 4. Arquivos Importantes e Suas Funções
+## 🚀 2. Instruções de Execução
 
-### `app/layout.tsx`
-
-Define o layout global da aplicação:
-
-* Aplica o `ThemeProvider`
-* Reseta estilos com `CssBaseline`
-* Renderiza `Header`, conteúdo principal e `Footer`
-* Garante que o footer permaneça no final da página
-
----
-
-### `theme/index.ts`
-
-Centraliza o **tema visual institucional**, definindo:
-
-* Paleta de cores
-* Tipografia
-* Estilos globais
-
-Permite fácil manutenção e padronização visual em toda a aplicação.
-
----
-
-### `services/requestService.ts`
-
-Camada responsável pela **comunicação com a API**, abstraindo o uso do Axios.
-
-Principais métodos:
-
-* `uploadFile(file)` – Envia arquivos para processamento
-* `getReport(processUuid)` – Busca relatório por UUID
-* `getReports(limit, skip)` – Lista relatórios processados
-
-Essa abordagem mantém o código desacoplado e organizado.
-
----
-
-### `templates/HomeTemplate.tsx`
-
-Template principal da página inicial:
-
-* Gerencia estados de loading, erro e sucesso
-* Exibe lista de solicitações processadas
-* Utiliza o `MessageCard` para apresentação padronizada
-
----
-
-### `molecules/MessageCard.tsx`
-
-Componente visual responsável por exibir uma solicitação processada:
-
-* Identificador da solicitação
-* Data de processamento
-* Texto formatado
-
-Foi projetado para leitura clara e rápida, seguindo padrões institucionais.
-
----
-
-## 5. Integração com a API
-
-O frontend consome a API REST disponível em:
-
-* `POST /api/v1/upload` – Upload de arquivos ou texto
-* `GET /api/v1/reports?limit=50&skip=0` – Listagem de relatórios
-* `GET /api/v1/reports/{process_uuid}` – Detalhe de um relatório
-
-Toda a comunicação segue o padrão:
-
-```ts
-{
-  success: boolean;
-  message: string;
-  data: any;
-}
-```
-
----
-
-## 6. Experiência do Usuário (UX)
-
-A interface foi pensada para:
-
-* Usuários técnicos e não técnicos
-* Clareza na visualização de resultados
-* Feedback visual (loading, erro, sucesso)
-* Organização e leitura institucional
-
-O uso do Material UI garante consistência visual e acessibilidade.
-
----
-
-## 7. Execução do Projeto
-
+### Comandos de Inicialização
+Para rodar a aplicação em ambiente de desenvolvimento local:
 ```bash
-# Instalar dependências
-npm install
-
-# Executar em modo desenvolvimento
 npm run dev
 ```
 
-A aplicação estará disponível em:
+A aplicação estará disponível em: http://localhost:3000
 
-```
-http://localhost:3000
-```
+## 🛡️ 3. Tecnologias Utilizadas
+A solução foi construída utilizando tecnologias modernas para garantir performance, acessibilidade e uma experiência de usuário fluida:
 
----
+* **Next.js 16 (React 19)**: Framework principal para roteamento (App Router) e renderização otimizada.
 
-## 8. Considerações Finais
+* **TypeScript**: Linguagem base para garantir segurança de tipos e evitar erros em tempo de execução.
 
-Este frontend foi desenvolvido com foco em:
+* **Material UI (MUI) & Emotion**: Biblioteca de componentes para uma interface profissional e consistente, seguindo padrões de acessibilidade.
 
-* Organização
-* Clareza técnica
-* Manutenibilidade
-* Aderência ao contexto institucional da CGDF
+* **Tailwind CSS**: Framework utilitário para estilização rápida e responsiva.
 
-Ele representa a camada de apresentação de uma solução completa voltada à **classificação automática de pedidos de acesso à informação**, respeitando os princípios da **Lei Geral de Proteção de Dados (LGPD)**.
+* **Axios**: Cliente HTTP para comunicação robusta com a API de classificação.
+
+* **Date-fns**: Manipulação de datas e prazos de forma leve e precisa.

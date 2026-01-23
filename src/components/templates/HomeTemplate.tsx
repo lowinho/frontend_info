@@ -17,6 +17,11 @@ export const HomeTemplate = () => {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
 
+  /**
+   * Ciclo de Vida: Busca inicial de dados.
+   * Consome o serviço de relatórios para listar as análises de sensibilidade
+   * realizadas sobre os dados sintéticos da CGDF.
+   */
   useEffect(() => {
     const fetchReports = async () => {
       try {
@@ -32,8 +37,6 @@ export const HomeTemplate = () => {
         }
 
         setReports(response.data)
-        // se precisar:
-        // setPagination(response.data.pagination)
 
       } catch {
         setError('Erro de comunicação com a API.')
@@ -47,7 +50,6 @@ export const HomeTemplate = () => {
   return (
     <Container component="main" maxWidth="lg" sx={{ mt: 6, mb: 8 }}>
 
-      {/* ===== CABEÇALHO ===== */}
       <Box mb={4}>
         <Typography
           variant="h4"
@@ -67,7 +69,6 @@ export const HomeTemplate = () => {
 
       <Divider sx={{ mb: 4 }} />
 
-      {/* ===== LOADING ===== */}
       {loading && (
         <Box
           mt={8}
@@ -83,12 +84,10 @@ export const HomeTemplate = () => {
         </Box>
       )}
 
-      {/* ===== ERRO ===== */}
       {!loading && error && (
         <Alert severity="error">{error}</Alert>
       )}
 
-      {/* ===== LISTA ===== */}
       {!loading && !error && (
         <Box display="flex" flexDirection="column" gap={3}>
           {reports.map((report) => (
