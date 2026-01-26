@@ -4,50 +4,63 @@ Este repositório contém a interface web da solução desenvolvida para o hacka
 
 ## 🛠️ 1. Instruções de Instalação e Dependências
 
-### Pré-requisitos
-Para executar este projeto, você precisará ter instalado:
-* **Node.js**: Versão 20.x ou superior (LTS recomendada).
-* **Gerenciador de Pacotes**: npm (nativo do Node) ou Yarn.
-* **Navegador**: Chrome, Firefox ou Edge atualizados.
+### 1.1 Pré-requisitos
+Esta aplicação frontend foi desenvolvida com React + Next.js, utilizando Material UI (MUI) para a interface e TypeScript para tipagem estática, garantindo maior segurança e padronização do código.
 
-### Configuração do Ambiente e Instalação Automatizada
-O projeto utiliza um arquivo `package.json` para gerenciar todas as bibliotecas necessárias. Siga a sequência de comandos abaixo:
+Antes de iniciar, certifique-se de que os seguintes softwares estejam instalados no ambiente:
 
-1.  **Clonar o Repositório:**
-    ```bash
-    git clone git@github.com:lowinho/frontend_info.git
-    cd frontend_info
-    ```
+ * **Node.js** versão 18.x ou superior
 
-2.  **Instalação de Dependências:**
-    Execute o comando abaixo no terminal para instalar todas as bibliotecas (incluindo Next.js 16, MUI, Axios e Tailwind):
-    ```bash
-    npm install
-    ```
+ * **npm** versão 9.x ou superior (ou yarn/pnpm, se preferir)
 
----
+ * **Navegador web moderno** (Google Chrome, Firefox, Edge)
 
-## 🚀 2. Instruções de Execução
+Recomenda-se o uso do Node.js LTS para maior estabilidade.
 
-### Comandos de Inicialização
-Para rodar a aplicação em ambiente de desenvolvimento local:
+### 1.2 Tecnologias e Dependências Principais
+
+As principais tecnologias utilizadas no frontend são:
+
+ * **Next.js 14+** – Framework React para aplicações web modernas
+
+ * **React 18+**
+
+ * **TypeScript**
+
+ * **Material UI (MUI)** – Componentes visuais e layout responsivo
+
+ * **Axios** – Comunicação com a API backend
+
+ * **date-fns** – Manipulação e formatação de datas
+
+### 1.3 Gerenciamento de Pacotes
+
+O projeto utiliza o npm como gerenciador de dependências, com todas as bibliotecas declaradas no arquivo:
 ```bash
-npm run dev
+    package.json
 ```
 
-A aplicação estará disponível em: http://localhost:3000
+### 1.4 Instalação do Projeto
 
-## 🛡️ 3. Tecnologias Utilizadas
-A solução foi construída utilizando tecnologias modernas para garantir performance, acessibilidade e uma experiência de usuário fluida:
+Siga os passos abaixo para instalar e executar o frontend localmente:
+```bash
+# Clonar o repositório
+git clone git@github.com:lowinho/frontend_info.git
 
-* **Next.js 16 (React 19)**: Framework principal para roteamento (App Router) e renderização otimizada.
+# Acessar o diretório do projeto
+cd frontend_info
 
-* **TypeScript**: Linguagem base para garantir segurança de tipos e evitar erros em tempo de execução.
+# Instalar as dependências
+npm install
 
-* **Material UI (MUI) & Emotion**: Biblioteca de componentes para uma interface profissional e consistente, seguindo padrões de acessibilidade.
+# Executar a aplicação em ambiente de desenvolvimento
+npm run dev
+```
+Após a execução, a aplicação estará disponível em:
+**http://localhost:3000**
 
-* **Tailwind CSS**: Framework utilitário para estilização rápida e responsiva.
 
-* **Axios**: Cliente HTTP para comunicação robusta com a API de classificação.
+### **<span style="color:red">AVISO**
+### Para correto funcionamento e visualização de dados por esse frontend é preciso ter a API funcionando, as instruções para a mesma estão localizadas no link abaixo
 
-* **Date-fns**: Manipulação de datas e prazos de forma leve e precisa.
+**[CLIQUE AQUI PARA REPOSITÓRIO DA API](https://github.com/lowinho/backend_info)**
